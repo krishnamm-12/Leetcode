@@ -1,17 +1,17 @@
 class Solution {
 public:
-bool isprime(int x){
+bool isPrime(int x){
     if(x==1) return false;
     for(int i=2;i<=sqrt(x);i++){
-        if(x%i==0) return false;
+         if(x%i==0) return false;
     }
     return true;
 }
     int smallestValue(int n) {
-        if(isprime(n)) return n;
+        if(isPrime(n)) return n;
         int sum=0;
         for(int i=1;i<sqrt(n);i++){
-            if(n%i==0 && isprime(i)){
+            if(n%i==0 && isPrime(i)){
                 int m=n;
                 while(m%i==0){
                     sum+=i;
@@ -20,15 +20,16 @@ bool isprime(int x){
             }
         }
         for(int i=sqrt(n);i>=1;i--){
-            if(n%i==0 && isprime(n/i)){
+             if(n%i==0 && isPrime(n/i)){
                 int m=n;
                 while(m%(n/i)==0){
-                    sum+=n/i;
+                    sum+=(n/i);
                     m/=(n/i);
-                }
-            }
+             }
         }
-        if(sum==n) return n;
+        }
+        if(sum==4) return 4;
         return smallestValue(sum);
+
     }
 };
