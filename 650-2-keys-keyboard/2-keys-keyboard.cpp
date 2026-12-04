@@ -1,16 +1,18 @@
 class Solution {
 public:
-
-int gd(int n){
-    int hf=INT_MIN;
-    for(int i=1;i<sqrt(n);i++){
-        if(n%i==0){
-            hf=max(hf,i);
-        }
+bool isPrime(int x){
+    if(x==1) return false;
+    for(int i=2;i<=sqrt(x);i++){
+        if(x%i==0) return false;
     }
-    for(int i=sqrt(n);i>1;i--){
+    return true;
+}
+int gd(int n){
+    int hf;
+    for(int i=2;i<=sqrt(n);i++){
         if(n%i==0){
-            hf=max(hf,n/i);
+            hf = n/i;
+            break;
         }
     }
     return hf;
@@ -18,6 +20,10 @@ int gd(int n){
     int minSteps(int n) {
        int count=0;
        while(n>1){
+        if(isPrime(n)){
+             count+=n;
+             break;
+        }
         int hf=gd(n);
         count+=(n/hf);
         n=hf;
