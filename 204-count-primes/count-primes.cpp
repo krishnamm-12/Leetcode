@@ -2,9 +2,8 @@ class Solution {
 public:
 void fillseive(vector<bool> &seive,int n){
     for(int i=2;i<=sqrt(n);i++){
-        for(int j=i;j<=n;j=j+i){
-            if(j==i) continue;
-            if(j%i==0) seive[j]=0;
+        for(int j=2*i;j<=n;j=j+i){
+            seive[j]=0;
         }
     }
 }
