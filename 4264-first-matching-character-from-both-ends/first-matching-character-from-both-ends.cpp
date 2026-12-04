@@ -4,12 +4,11 @@ public:
         int i=0,j=s.size()-1,idx=-1;
         while(i<=j){
             if(s[i]==s[j]){
-                idx = i;
-                break;
+                return i;
             }
             i++;
             j--;
         }
-        return idx;
+        return -1;
     }
 };
