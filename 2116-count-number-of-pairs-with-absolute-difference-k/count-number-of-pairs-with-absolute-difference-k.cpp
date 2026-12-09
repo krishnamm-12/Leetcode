@@ -6,11 +6,11 @@ public:
         for(int i=0;i<n;i++){
             mp[nums[i]]++;
         }
-        for(int i=0;i<n;i++){
-            int x=k+nums[i];
-            int y=-1*k+nums[i];
-            if(mp.find(x)!=mp.end()) cnt+=(mp[x]);
-            if(mp.find(y)!=mp.end()) cnt+=(mp[y]);
+        for(auto x:mp){
+            int val=x.first;
+            
+            if(mp.find(val+k)!=mp.end()) cnt+=(mp[val+k]*x.second);
+            if(mp.find(val-k)!=mp.end()) cnt+=(mp[val-k]*x.second);
         }
         return cnt/2;
     }
